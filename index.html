@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Meu Primeiro Projeto API</title>
+    <style>
+        /* Define a fonte e a cor de fundo da página inteira */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            padding: 50px;
+        }
+
+        /* Estiliza o campo de digitar o nome */
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 200px;
+        }
+
+        /* Estiliza o botão para ficar com cara de clicável */
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #ffcb05; /* Amarelo Pokémon */
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #e6b700;
+        }
+
+        /* Transforma a nossa div vazia em um Cartão elegante */
+        #resultado {
+            background-color: white;
+            width: 250px;
+            margin: 30px auto; /* Centraliza o cartão na tela */
+            padding: 20px;
+            border-radius: 15px; /* Bordas arredondadas */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Sombra 3D */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Aumenta a foto do Pokémon */
+        #resultado img {
+            width: 150px;
+            height: 150px;
+        }
+
+        /* Estiliza o nome do Pokémon */
+        #resultado h2 {
+            margin: 0;
+            color: #333;
+            text-transform: capitalize; /* Deixa a primeira letra maiúscula */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔍 Explorador de Pokémon</h1>
+    
+    <!-- Campo onde digitamos o nome -->
+    <input type="text" id="campoPokemon" placeholder="Digite o nome do Pokémon">
+    
+    <!-- Botão que aciona o JavaScript -->
+    <button onclick="buscarPokemon()">Buscar</button>
+
+    <!-- Espaço vazio onde o JavaScript vai "jogar" os dados -->
+    
+    <div id="resultado">
+        <p>O resultado aparecerá aqui...</p>
+    </div>
+    
+    <script>
+    function buscarPokemon() {
+        let nomePokemon = document.getElementById('campoPokemon').value;
+        let url = "https://pokeapi.co/api/v2/pokemon/" + nomePokemon;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(dados => {
+                
+                let alturaEmMetros = dados.height / 10;
+                let pesoEmKg = dados.weight / 10;
+                
+                // 1. Extraímos os tipos da lista e juntamos com vírgula
+                let tipos = dados.types.map(item => item.type.name).join(', ');
+                
+                // 2. Adicionamos a linha do Tipo no nosso cartão! (Aproveitei para colocar a tag <strong> para deixar os títulos em negrito)
+                let cartaoPokemon = `
+                    <h2>${dados.name}</h2>
+                    <img src="${dados.sprites.front_default}">
+                    <p><strong>Tipo:</strong> ${tipos}</p>
+                    <p><strong>Altura:</strong> ${alturaEmMetros} m</p>
+                    <p><strong>Peso:</strong> ${pesoEmKg} kg</p>
+                `;
+
+                document.getElementById('resultado').innerHTML = cartaoPokemon;
+            });
+    }
+</script>
+</body>
+</html>
