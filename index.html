@@ -93,8 +93,7 @@
                 
                 // 1. Extraímos os tipos da lista e juntamos com vírgula
                 let tipos = dados.types.map(item => item.type.name).join(', ');
-                
-                // 2. Adicionamos a linha do Tipo no nosso cartão! (Aproveitei para colocar a tag <strong> para deixar os títulos em negrito)
+                
                 let cartaoPokemon = `
                     <h2>${dados.name}</h2>
                     <img src="${dados.sprites.front_default}">
